@@ -7,6 +7,9 @@ import {
   Monitor,
   Layers,
   Terminal,
+  Github,
+  Globe,
+  FolderGit2,
 } from 'lucide-react'
 
 const projects = [
@@ -28,14 +31,34 @@ const projects = [
     accent: 'cyan',
     status: 'PROJECT DEVELOPED',
     github: 'https://github.com/foxsboi37/weather-forecast-app',
+    live: 'https://foxsboi37.github.io/weather-forecast-app/',
   },
   {
-    id: 'portfolio',
+    id: 'projectflow-demo',
     number: '002',
+    title: 'ProjectFlow Demo',
+    category: 'PROJECT MANAGEMENT APPLICATION',
+    description:
+      'An interactive project management dashboard featuring project tracking, task management, and a Kanban-style workflow. Built to demonstrate modern frontend development and application design.',
+    technologies: [
+      'React',
+      'TypeScript',
+      'JavaScript',
+      'CSS',
+    ],
+    icon: Layers,
+    accent: 'purple',
+    status: 'LIVE DEMO',
+    github: 'https://github.com/foxsboi37/Project-Flow-Demo',
+    live: 'https://foxsboi37.github.io/Project-Flow-Demo/',
+  },
+  {
+    id: 'original-portfolio',
+    number: '003',
     title: 'Developer Portfolio',
     category: 'PERSONAL WEB PROJECT',
     description:
-      'A personal portfolio website designed to showcase software development skills, technical training, projects, and professional experience through a modern web interface.',
+      'My original developer portfolio, created to showcase software development skills, technical training, projects, and professional experience through a modern web interface.',
     technologies: [
       'React',
       'TypeScript',
@@ -43,9 +66,69 @@ const projects = [
       'Tailwind CSS',
     ],
     icon: Monitor,
-    accent: 'purple',
+    accent: 'cyan',
     status: 'LIVE WEBSITE',
-    github: 'https://foxsboi37.github.io/james-houston-portfolio/',
+    github: 'https://github.com/foxsboi37/james-houston-portfolio',
+    live: 'https://foxsboi37.github.io/james-houston-portfolio/',
+  },
+  {
+    id: 'foxdev-project-flow',
+    number: '004',
+    title: 'FOXDEV Project Flow',
+    category: 'FULL-STACK SAAS APPLICATION',
+    description:
+      'A full-stack project management application designed around project tracking, tasks, teams, notifications, and user profiles. Built with a frontend, backend API, and PostgreSQL database.',
+    technologies: [
+      'React',
+      'TypeScript',
+      'Node.js',
+      'PostgreSQL',
+      'REST API',
+    ],
+    icon: FolderGit2,
+    accent: 'purple',
+    status: 'IN DEVELOPMENT',
+    github: 'https://github.com/foxsboi37/FOXDEV-Project-Flow',
+    live: null,
+  },
+  {
+    id: 'futuristic-portfolio',
+    number: '005',
+    title: 'Futuristic Portfolio',
+    category: 'PERSONAL DEVELOPER SHOWCASE',
+    description:
+      'A futuristic personal portfolio featuring animated interfaces, modern visual effects, responsive layouts, and dedicated sections for projects, skills, experience, and contact information.',
+    technologies: [
+      'React',
+      'TypeScript',
+      'Vite',
+      'Tailwind CSS',
+      'Framer Motion',
+    ],
+    icon: Globe,
+    accent: 'cyan',
+    status: 'PORTFOLIO WEBSITE',
+    github: 'https://github.com/foxsboi37/james-houston-futuristic-portfolio',
+    live: 'https://foxsboi37.github.io/james-houston-futuristic-portfolio/',
+  },
+  {
+    id: 'github-repositories',
+    number: '006',
+    title: 'GitHub Repositories',
+    category: 'DEVELOPMENT & OPEN SOURCE',
+    description:
+      'Explore my GitHub profile to see additional repositories, development experiments, source code, and projects as I continue building my software development experience.',
+    technologies: [
+      'Git',
+      'GitHub',
+      'Source Code',
+      'Software Development',
+    ],
+    icon: Github,
+    accent: 'purple',
+    status: 'REPOSITORY COLLECTION',
+    github: 'https://github.com/foxsboi37',
+    live: null,
   },
 ]
 
@@ -70,7 +153,7 @@ export default function Projects() {
           <div className="mb-4 flex items-center gap-3">
             <div className="h-px w-10 bg-cyan-400" />
             <span className="text-[10px] font-bold tracking-[0.3em] text-cyan-400">
-              PROJECT ARCHIVE // 003
+              PROJECT ARCHIVE // 006
             </span>
           </div>
 
@@ -79,9 +162,10 @@ export default function Projects() {
           </h2>
 
           <p className="mt-4 max-w-xl text-sm leading-7 text-slate-400">
-            A collection of applications and development projects
-            built through hands-on experience, technical training,
-            and continued exploration.
+            A collection of applications, portfolio websites,
+            and software development projects built through
+            hands-on experience, technical training, and
+            continued exploration.
           </p>
         </motion.div>
 
@@ -95,7 +179,7 @@ export default function Projects() {
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: index * 0.15 }}
+                transition={{ delay: index * 0.1 }}
                 className="group relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#111a2c]/70 backdrop-blur-xl transition duration-300 hover:-translate-y-2 hover:border-cyan-400/30"
               >
                 <div className="absolute right-0 top-0 h-40 w-40 rounded-full bg-cyan-400/[0.04] blur-3xl transition group-hover:bg-cyan-400/[0.10]" />
@@ -151,18 +235,29 @@ export default function Projects() {
                       </span>
                     </div>
 
-                    <a
-                      href={project.github}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="group/link flex items-center gap-2 text-[10px] font-bold tracking-wider text-cyan-400 transition hover:text-white"
-                    >
-                      VIEW PROJECT
-                      <ArrowUpRight
-                        size={15}
-                        className="transition group-hover/link:translate-x-1 group-hover/link:-translate-y-1"
-                      />
-                    </a>
+                    <div className="flex flex-wrap items-center gap-4">
+                      {project.live && (
+                        <a
+                          href={project.live}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="flex items-center gap-2 text-[10px] font-bold tracking-wider text-cyan-400 transition hover:text-white"
+                        >
+                          VIEW LIVE
+                          <ArrowUpRight size={15} />
+                        </a>
+                      )}
+
+                      <a
+                        href={project.github}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center gap-2 text-[10px] font-bold tracking-wider text-purple-300 transition hover:text-white"
+                      >
+                        VIEW SOURCE CODE
+                        <ExternalLink size={14} />
+                      </a>
+                    </div>
                   </div>
                 </div>
               </motion.article>
@@ -183,10 +278,11 @@ export default function Projects() {
 
             <div>
               <p className="text-xs font-bold text-white">
-                MORE PROJECTS IN DEVELOPMENT
+                ALWAYS BUILDING. ALWAYS LEARNING.
               </p>
               <p className="mt-1 text-[10px] text-slate-500">
-                The project archive will continue to grow.
+                New ideas, applications, and development projects are
+                continually being explored.
               </p>
             </div>
           </div>
@@ -194,7 +290,7 @@ export default function Projects() {
           <a
             href="https://github.com/foxsboi37"
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             className="flex items-center gap-2 text-[10px] font-bold tracking-wider text-purple-300 transition hover:text-white"
           >
             EXPLORE GITHUB

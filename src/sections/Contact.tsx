@@ -7,7 +7,7 @@ import {
   MapPin,
   ArrowUpRight,
   MessageSquare,
-  Globe,
+  Phone,
   Code2,
 } from 'lucide-react'
 
@@ -20,18 +20,18 @@ const contactMethods = [
     color: 'cyan',
   },
   {
+    label: 'PHONE',
+    value: '(225) 364-1400',
+    href: 'tel:+12253641400',
+    icon: Phone,
+    color: 'blue',
+  },
+  {
     label: 'GITHUB',
     value: 'github.com/foxsboi37',
     href: 'https://github.com/foxsboi37',
     icon: Code2,
     color: 'purple',
-  },
-  {
-    label: 'LINKEDIN',
-    value: 'LinkedIn Profile',
-    href: 'https://www.linkedin.com/',
-    icon: Globe,
-    color: 'blue',
   },
 ]
 
@@ -101,8 +101,8 @@ export default function Contact() {
                   <a
                     key={method.label}
                     href={method.href}
-                    target={method.label === 'EMAIL' ? undefined : '_blank'}
-                    rel={method.label === 'EMAIL' ? undefined : 'noreferrer'}
+                    target={method.label === 'GITHUB' ? '_blank' : undefined}
+                    rel={method.label === 'GITHUB' ? 'noopener noreferrer' : undefined}
                     className="group flex items-center justify-between gap-4 rounded-xl border border-white/[0.07] bg-white/[0.025] p-4 transition hover:border-cyan-400/30 hover:bg-cyan-400/[0.04]"
                   >
                     <div className="flex min-w-0 items-center gap-4">
@@ -139,7 +139,7 @@ export default function Contact() {
                     LOCATION
                   </p>
                   <p className="mt-1 text-xs text-slate-300">
-                    Bernice, Louisiana
+                    Louisiana, USA
                   </p>
                 </div>
               </div>

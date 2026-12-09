@@ -4,6 +4,7 @@ import {
   Terminal,
   ArrowUp,
   Mail,
+  Phone,
   Heart,
 } from 'lucide-react'
 
@@ -83,6 +84,14 @@ export default function Footer() {
               >
                 <Mail size={16} />
                 EMAIL
+              </a>
+
+              <a
+                href="tel:+12253641400"
+                className="flex items-center gap-3 text-xs text-slate-400 transition hover:text-cyan-400"
+              >
+                <Phone size={16} />
+                (225) 364-1400
               </a>
 
               <a

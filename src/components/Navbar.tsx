@@ -24,6 +24,23 @@ export default function Navbar() {
   const handleNavigation = (href: string) => {
     setActiveLink(href)
     setMenuOpen(false)
+
+    const target = document.getElementById(href.substring(1))
+
+    if (target) {
+      const header = document.querySelector('header')
+      const headerHeight = header?.getBoundingClientRect().height ?? 80
+
+      const targetPosition =
+        target.getBoundingClientRect().top + window.scrollY
+
+      window.scrollTo({
+        top: targetPosition - headerHeight - 16,
+        behavior: 'smooth',
+      })
+
+      window.history.replaceState(null, '', href)
+    }
   }
 
   return (

@@ -34,10 +34,14 @@ export default function Navbar() {
     setActiveLink(href)
     setMenuOpen(false)
 
-    target.scrollIntoView({
-      behavior: 'smooth',
-      block: 'start',
+  target.scrollIntoView()
+
+  setTimeout(() => {
+   target.scrollIntoView({
+    behavior: 'smooth',
+    block: 'start',
     })
+  }, 100)
 
     window.history.replaceState(null, '', href)
   }

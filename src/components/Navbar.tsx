@@ -21,9 +21,25 @@ export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [activeLink, setActiveLink] = useState('#home')
 
-  const handleNavigation = (href: string) => {
+  const handleNavigation = (
+    event: React.MouseEvent<HTMLAnchorElement>,
+    href: string,
+  ) => {
+    event.preventDefault()
+
+    const target = document.getElementById(href.substring(1))
+
+    if (!target) return
+
     setActiveLink(href)
     setMenuOpen(false)
+
+    target.scrollIntoView({
+      behavior: 'smooth',
+      block: 'start',
+    })
+
+    window.history.replaceState(null, '', href)
   }
 
   return (
@@ -31,7 +47,7 @@ export default function Navbar() {
       <nav className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-10">
         <a
           href="#home"
-          onClick={() => handleNavigation('#home')}
+          onClick={(event) => handleNavigation(event, '#home')}
           className="group flex items-center gap-3"
         >
           <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-purple-500/40 bg-purple-500/10 text-purple-400 transition group-hover:border-cyan-400 group-hover:text-cyan-400">
@@ -53,7 +69,7 @@ export default function Navbar() {
             <a
               key={link.href}
               href={link.href}
-              onClick={() => handleNavigation(link.href)}
+              onClick={(event) => handleNavigation(event, link.href)}
               className={`relative py-2 text-[10px] font-semibold tracking-[0.16em] transition ${
                 activeLink === link.href
                   ? 'text-cyan-400'
@@ -124,7 +140,7 @@ export default function Navbar() {
                 <a
                   key={link.href}
                   href={link.href}
-                  onClick={() => handleNavigation(link.href)}
+                  onClick={(event) => handleNavigation(event, link.href)}
                   className={`rounded-lg px-4 py-3 text-xs font-semibold tracking-widest transition ${
                     activeLink === link.href
                       ? 'bg-cyan-400/10 text-cyan-400'

@@ -88,17 +88,7 @@ export default function Hero() {
               DOWNLOAD RESUME
             </a>
           </div>
-          <button
-  onClick={() => {
-    document.getElementById('projects')?.scrollIntoView({
-      behavior: 'smooth',
-      block: 'start',
-    })
-  }}
-  className="rounded-lg border border-cyan-400 px-6 py-4 text-xs text-cyan-400"
->
-  TEST PROJECT SCROLL
-</button>
+          
 
           <div className="mt-12">
             <p className="mb-5 text-[9px] font-semibold tracking-[0.3em] text-slate-500">

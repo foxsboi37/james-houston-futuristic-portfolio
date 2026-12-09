@@ -7,9 +7,9 @@ import {
   Monitor,
   Layers,
   Terminal,
-  Github,
   Globe,
   FolderGit2,
+  Code2,
 } from 'lucide-react'
 
 const projects = [
@@ -31,7 +31,7 @@ const projects = [
     accent: 'cyan',
     status: 'PROJECT DEVELOPED',
     github: 'https://github.com/foxsboi37/weather-forecast-app',
-    live: 'https://foxsboi37.github.io/weather-forecast-app/',
+    live: null,
   },
   {
     id: 'projectflow-demo',
@@ -109,7 +109,7 @@ const projects = [
     accent: 'cyan',
     status: 'PORTFOLIO WEBSITE',
     github: 'https://github.com/foxsboi37/james-houston-futuristic-portfolio',
-    live: 'https://foxsboi37.github.io/james-houston-futuristic-portfolio/',
+    live: null,
   },
   {
     id: 'github-repositories',
@@ -124,7 +124,7 @@ const projects = [
       'Source Code',
       'Software Development',
     ],
-    icon: Github,
+    icon: Code2,
     accent: 'purple',
     status: 'REPOSITORY COLLECTION',
     github: 'https://github.com/foxsboi37',
